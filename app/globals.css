@@ -1,26 +1,180 @@
-@import "tailwindcss";
+/* App-wide custom styling for Navkatha Studio */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #F5F2EC;
+  --charcoal: #12110F;
+  --concrete: #8C8880;
+  --warm-stone: #C4BDB4;
+  --line-light: rgba(18, 17, 15, 0.08);
+  --line-dark: rgba(245, 242, 236, 0.06);
+  --gold-warm: #D4AF37;
+  
+  --font-serif: var(--font-serif), 'Montserrat', sans-serif;
+  --font-sans: var(--font-sans), 'Montserrat', sans-serif;
+  
+  --shadow-ambient: 0 30px 100px rgba(0, 0, 0, 0.04);
+  --transition-spatial: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html, body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Lenis Custom Smooth Scrolling */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--concrete);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--charcoal);
+}
+
+/* Typography Utility Classes */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Subtle Film Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Elegant Grid Background Pattern */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-size: 100px 100px;
+  background-image: 
+    linear-gradient(to right, var(--line-light) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-light) 1px, transparent 1px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.bg-grid-dark {
+  position: absolute;
+  inset: 0;
+  background-size: 100px 100px;
+  background-image: 
+    linear-gradient(to right, var(--line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-dark) 1px, transparent 1px);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Dark atmospheric daylight animation */
+@keyframes sweep {
+  0% {
+    transform: translate(-10%, -10%) rotate(-5deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(10%, 10%) rotate(5deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-10%, -10%) rotate(-5deg);
+    opacity: 0.2;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.daylight-shadow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+  filter: blur(100px);
+  mix-blend-mode: color-dodge;
+  animation: sweep 40s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Custom Text Reveal */
+.reveal-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.reveal-inner {
+  display: block;
+}
+
+/* Button & interactive animations */
+.interactive-link {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.interactive-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--charcoal);
+  transform: scaleX(0.4);
+  transform-origin: left;
+  transition: transform 0.6s var(--transition-spatial);
+}
+
+.interactive-link:hover::after {
+  transform: scaleX(1);
 }
